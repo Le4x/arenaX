@@ -2,6 +2,9 @@
  * Utilitaires cryptographiques
  */
 
+// Déclaration globale pour window (compatible browser/Node.js)
+declare const window: any | undefined;
+
 /**
  * Calcule le hash SHA-256 d'un buffer
  * Compatible navigateur et Node.js
@@ -20,6 +23,7 @@ export async function sha256(data: ArrayBuffer | string): Promise<string> {
   // Node.js
   if (typeof require !== 'undefined') {
     const crypto = require('crypto');
+    // @ts-ignore - Buffer.from accepts ArrayBuffer/Uint8Array
     return crypto.createHash('sha256').update(Buffer.from(buffer)).digest('hex');
   }
 

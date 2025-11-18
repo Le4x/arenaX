@@ -10,10 +10,9 @@ import type {
   GameState,
   QuestionState,
   WSMessage,
-  WSMessageType,
   TeamAnswer,
 } from '@arena/shared';
-import { LIMITS, TIMEOUTS } from '@arena/shared';
+import { LIMITS, TIMEOUTS, WSMessageType } from '@arena/shared';
 import { logger } from '../utils/logger';
 
 interface ActiveGame {
@@ -337,7 +336,7 @@ export class GameManager {
     if (game.hostSocketId === socketId) {
       logger.warn(`Host disconnected from game ${gameSessionId}`);
       // Notifier tous les joueurs
-      this.broadcast(gameSessionId, 'host_disconnected', {});
+      this.broadcast(gameSessionId, WSMessageType.HOST_DISCONNECTED, {});
       return;
     }
 
@@ -350,7 +349,7 @@ export class GameManager {
     if (team) {
       team.isConnected = false;
       team.lastSeenAt = new Date();
-      this.broadcast(gameSessionId, 'team_left', { teamId: team.id });
+      this.broadcast(gameSessionId, WSMessageType.TEAM_LEFT, { teamId: team.id });
     }
 
     this.socketToGame.delete(socketId);
@@ -361,7 +360,7 @@ export class GameManager {
    */
   cleanupStaleGames(): void {
     const now = new Date();
-    const staleThreshold = TIMEOUTS.SESSION_TIMEOUT_MS;
+    const staleThreshold = LIMITS.SESSION_TIMEOUT_MS;
 
     for (const [gameId, game] of this.games.entries()) {
       const inactiveDuration = now.getTime() - game.lastActivity.getTime();

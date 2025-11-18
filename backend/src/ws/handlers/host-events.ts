@@ -4,7 +4,8 @@
 
 import type { Socket } from 'socket.io';
 import type { GameManager } from '../game-manager';
-import type { Question, GameState } from '@arena/shared';
+import type { Question } from '@arena/shared';
+import { GameState } from '@arena/shared';
 import { logger } from '../../utils/logger';
 
 export function handleHostEvents(socket: Socket, gameManager: GameManager) {
@@ -59,7 +60,7 @@ export function handleHostEvents(socket: Socket, gameManager: GameManager) {
         return;
       }
 
-      gameManager.updateGameState(gameSessionId, 'question_active');
+      gameManager.updateGameState(gameSessionId, GameState.QUESTION_ACTIVE);
 
       // Préparer la question sans la réponse pour les joueurs
       const questionForPlayers = {
@@ -95,7 +96,7 @@ export function handleHostEvents(socket: Socket, gameManager: GameManager) {
       const { gameSessionId } = data;
 
       gameManager.endQuestion(gameSessionId);
-      gameManager.updateGameState(gameSessionId, 'question_reveal');
+      gameManager.updateGameState(gameSessionId, GameState.QUESTION_REVEAL);
 
       socket.to(gameSessionId).emit('question_end', {});
 

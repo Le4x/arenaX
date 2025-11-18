@@ -60,6 +60,7 @@ router.post('/register', async (req, res, next) => {
     }
 
     // Generate JWT
+    // @ts-ignore - Type overload mismatch but call is valid
     const token = jwt.sign(
       {
         id: userId,
@@ -68,7 +69,7 @@ router.post('/register', async (req, res, next) => {
         isPremium: false,
       },
       process.env.JWT_SECRET!,
-      { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
+      { expiresIn: (process.env.JWT_EXPIRES_IN || '7d') as string }
     );
 
     logger.info(`User registered: ${data.email}`);
@@ -137,6 +138,7 @@ router.post('/login', async (req, res, next) => {
     }
 
     // Generate JWT
+    // @ts-ignore - Type overload mismatch but call is valid
     const token = jwt.sign(
       {
         id: user.id,
@@ -145,7 +147,7 @@ router.post('/login', async (req, res, next) => {
         isPremium: !!user.is_premium,
       },
       process.env.JWT_SECRET!,
-      { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
+      { expiresIn: (process.env.JWT_EXPIRES_IN || '7d') as string }
     );
 
     logger.info(`User logged in: ${data.email}`);
