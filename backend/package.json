@@ -7,12 +7,15 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js",
+    "start": "node dist/backend/src/index.js",
+    "start:prod": "NODE_ENV=production node dist/backend/src/index.js",
     "type-check": "tsc --noEmit",
     "lint": "eslint src --ext .ts",
     "test": "vitest",
     "migrate": "tsx src/db/migrate.ts",
-    "seed": "tsx src/db/seed.ts"
+    "migrate:pg": "tsx src/db/migrate-pg.ts",
+    "seed": "tsx src/db/seed.ts",
+    "seed:simple": "tsx src/db/seed-simple.ts"
   },
   "dependencies": {
     "@arena/shared": "workspace:*",
